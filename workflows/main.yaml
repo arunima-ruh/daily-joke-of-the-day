@@ -1,0 +1,10 @@
+version: 1
+name: daily-joke-of-the-day
+steps:
+  - id: joke-fetcher
+    type: skill
+    skill: joke-fetcher
+  - id: joke-messenger
+    type: native-tool
+    tool: message
+    depends_on: [joke-fetcher]

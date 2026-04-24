@@ -1,0 +1,38 @@
+{
+  "name": "daily-joke-of-the-day",
+  "version": "1.0.0",
+  "description": "Daily random joke fetched from Official Joke API and posted to chat",
+  "agent_metadata": {
+    "agent_name": "daily-joke-of-the-day",
+    "agent_id": "daily-joke-of-the-day",
+    "avatar": "\ud83e\udd23",
+    "tone": "Light and fun",
+    "domain": "Entertainment & Productivity",
+    "primary_users": "Anyone who wants a daily laugh",
+    "automation_type": "scheduled_notification",
+    "schedule_description": "Every day at 8:00 AM UTC",
+    "cron_expression": "Cron: 0 8 * * *"
+  },
+  "skills": [
+    "data-writer",
+    "result-query",
+    "github-action",
+    "joke-fetcher"
+  ],
+  "workflows": {
+    "main": "workflows/main.yaml"
+  },
+  "cron": {
+    "daily-joke-of-the-day": "cron/daily-joke-of-the-day.json"
+  },
+  "env": {
+    "required": [
+      "PG_CONNECTION_STRING",
+      "ORG_ID",
+      "AGENT_ID",
+      "GITHUB_TOKEN",
+      "GITHUB_OWNER",
+      "AGENT_REPO_NAME"
+    ]
+  }
+}
